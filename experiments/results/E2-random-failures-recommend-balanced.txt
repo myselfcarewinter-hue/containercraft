@@ -1,0 +1,14 @@
+recommendation from report E2-random-failures (weights: recovery 0.40, efficiency 0.30, success 0.30)
+STRATEGY                                             DOWNTIME  WASTED  SUCCESS    N.REC  N.EFF  N.SUC   SCORE  
+always:delay=1s                                         4m28s    16.4     100%     1.00   1.00   1.00   1.000  ####################
+backoff:initial=1s,max=30s,attempts=5                   4m46s    16.4     100%     0.68   1.00   1.00   0.871  #################
+circuit-breaker:threshold=3,window=60s,cooldown=30s     5m26s    16.4     100%     0.00   1.00   1.00   0.600  ############
+N.* = normalized 0..1 (1 = best of these strategies); '-' = not used in the score.
+
+Recommended: always:delay=1s (score 1.000 of 1).
+- Lowest mean downtime: 4m28s (next best: backoff:initial=1s,max=30s,attempts=5 with 4m46s).
+- All strategies have the same mean wasted restarts (16.4), so it does not decide.
+- All strategies have the same recovery success rate (100%), so it does not decide.
+Based on 10 run(s) per strategy of report E2-random-failures (simulated). This is a weighted score of measured metrics, not machine learning.
+
+Offline: nothing has been changed. To apply it, use the shell: 'recommend <workload>' then 'approve' (or 'set-strategy <workload> always:delay=1s').

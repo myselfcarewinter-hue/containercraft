@@ -1,0 +1,22 @@
+[compare] 3 strategies x 10 run(s), simulation only (no operating-system process is touched)
+report E1-transient-crash-loop  (chaos, created 2026-12-10T04:25:34Z)
+scenario: repeated-failure:target=svc-1-1,times=8,every=5s,at=2m + random-crash:p=0.005,every=10s
+  nodes: 4 (default mix of sizes)
+  scheduler: least-loaded
+  workloads: 3 x 2 instances
+  background failures: random:mttf=10m
+  startup: 2s
+  duration: 30m (virtual)
+  first seed (simulation): 1000
+  first chaos seed: 1000
+runs per strategy: 10 (seeds 1000 .. 1009)
+
+STRATEGY                                             DOWNTIME         (MIN-MAX)    AVAIL FAILURES RESTARTS  WASTED  LOOPS     MTTR   MEDIAN  SUCCESS
+always:delay=1s                                         1m33s       (57s-1m57s)   98.27%     29.6     29.6     8.0    0.0     5.5s       3s     100%
+backoff:initial=1s,max=30s,attempts=5                  28m44s    (28m18s-29m1s)   68.06%     24.2     23.2     5.7    1.0     3.7s       3s      95%
+circuit-breaker:threshold=3,window=60s,cooldown=30s     4m17s      (4m2s-4m35s)   95.23%     29.1     29.1     7.9    6.1    13.0s       3s     100%
+Means over the runs; MTTR/MEDIAN over all recoveries of all runs; SUCCESS = recovered within
+5 min / decided episodes. '-' = not applicable (nothing recovered or decided). Simulated values.
+
+[report] written: C:\Users\mysel\Projects\containercraft\experiments\results\E1-transient-crash-loop.json, C:\Users\mysel\Projects\containercraft\experiments\results\E1-transient-crash-loop.csv, C:\Users\mysel\Projects\containercraft\experiments\results\E1-transient-crash-loop-runs.csv
+[report] next: recommend --report C:\Users\mysel\Projects\containercraft\experiments\results\E1-transient-crash-loop.json

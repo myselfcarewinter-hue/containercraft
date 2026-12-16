@@ -1,0 +1,15 @@
+# Phase 7 demo script, real processes (about 20 seconds). Run (Windows):
+#   Get-Content samples\phase7-demo.txt | java -jar target\containercraft-0.1.0-SNAPSHOT.jar shell --data cc-demo7
+# On Linux/macOS replace 'python' with 'python3' and use: java -jar ... shell --data cc-demo7 < samples/phase7-demo.txt
+#
+# pay runs flaky.py, which exits with code 3 about 2 s after every start; backoff (3 attempts) gives up.
+deploy pay --strategy backoff:initial=1s,max=8s,attempts=3 -- python samples/flaky.py
+sleep 18000
+incidents
+# Replay pay's incident under its strategy and the default alternatives, score them, recommend one.
+# Nothing changes until 'approve'. The report is written to cc-demo7/reports/.
+recommend pay
+approve
+status pay
+events pay --last 5
+exit

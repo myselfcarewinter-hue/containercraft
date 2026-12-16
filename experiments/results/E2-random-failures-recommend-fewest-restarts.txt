@@ -1,0 +1,13 @@
+recommendation from report E2-random-failures (weights: recovery 0.00, efficiency 1.00, success 0.00)
+STRATEGY                                             DOWNTIME  WASTED  SUCCESS    N.REC  N.EFF  N.SUC   SCORE  
+circuit-breaker:threshold=3,window=60s,cooldown=30s     5m26s    16.4     100%        -   1.00      -   1.000  ####################
+backoff:initial=1s,max=30s,attempts=5                   4m46s    16.4     100%        -   1.00      -   1.000  ####################
+always:delay=1s                                         4m28s    16.4     100%        -   1.00      -   1.000  ####################
+N.* = normalized 0..1 (1 = best of these strategies); '-' = not used in the score.
+
+Recommended: circuit-breaker:threshold=3,window=60s,cooldown=30s (score 1.000 of 1).
+- All strategies have the same mean wasted restarts (16.4), so it does not decide.
+Weak evidence: the top two scores differ by only 0.000; treat them as practically tied (more runs or other weights may change the order).
+Based on 10 run(s) per strategy of report E2-random-failures (simulated). This is a weighted score of measured metrics, not machine learning.
+
+Offline: nothing has been changed. To apply it, use the shell: 'recommend <workload>' then 'approve' (or 'set-strategy <workload> circuit-breaker:threshold=3,window=60s,cooldown=30s').

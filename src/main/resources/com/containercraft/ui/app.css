@@ -1,0 +1,802 @@
+/*
+ * ContainerCraft desktop app: layout and components on top of the AtlantaFX Primer themes.
+ *
+ * Design tokens. The scene root carries .theme-light or .theme-dark (MainWindow, Dialogs). Each block
+ * redefines the AtlantaFX color variables (-color-*) with the app's lavender palette, so every
+ * AtlantaFX control (buttons, tables, tabs, inputs, toasts) follows without per-control rules, and
+ * adds a few app tokens (-cc-*). Rules below this block use ONLY variables, so they work in both themes.
+ *
+ * Palette (from the reference design, used sparingly): violet primary, lavender secondary, light
+ * blue and pink accents, a very soft lavender-to-pink page background, white cards with soft shadows.
+ * Shape scale: cards 16, inner items 12, controls 10, pills 999. Spacing follows a 4 px grid.
+ */
+
+/* ================================================================ tokens: light */
+
+.theme-light {
+    -color-fg-default: #1c1b3a;
+    -color-fg-muted: #5e5f7e;
+    -color-fg-subtle: #7b7c98;
+    -color-fg-emphasis: #ffffff;
+    -color-bg-default: #ffffff;
+    -color-bg-overlay: #ffffff;
+    -color-bg-subtle: #f6f4fd;
+    -color-bg-inset: #f3f1fb;
+    -color-border-default: #e4e0f3;
+    -color-border-muted: #ece9f7;
+    -color-border-subtle: #f0eef9;
+    -color-shadow-default: #e4e0f3;
+    -color-neutral-emphasis-plus: #1c1b3a;
+    -color-neutral-emphasis: #7b7c98;
+    -color-neutral-muted: rgba(143, 137, 186, 0.22);
+    -color-neutral-subtle: #f2f0f9;
+
+    -color-base-0: #f7f6fc;
+    -color-base-1: #eeecf8;
+    -color-base-2: #e0dcf0;
+    -color-base-3: #c2bed9;
+    -color-base-4: #9e9ab9;
+    -color-base-5: #7b7c98;
+    -color-base-6: #5e5f7e;
+    -color-base-7: #45465f;
+    -color-base-8: #33344a;
+    -color-base-9: #24253a;
+
+    -color-accent-0: #f1eefe;
+    -color-accent-1: #e1dbfd;
+    -color-accent-2: #c6bbfa;
+    -color-accent-3: #a797f5;
+    -color-accent-4: #8b77ee;
+    -color-accent-5: #6c5ce7;
+    -color-accent-6: #5845d1;
+    -color-accent-7: #4635ae;
+    -color-accent-8: #362987;
+    -color-accent-9: #271e63;
+    -color-accent-fg: #5845d1;
+    -color-accent-emphasis: #6c5ce7;
+    -color-accent-muted: rgba(139, 119, 238, 0.35);
+    -color-accent-subtle: #f0edfe;
+
+    -color-success-fg: #17805a;
+    -color-success-emphasis: #22a06b;
+    -color-success-muted: rgba(34, 160, 107, 0.28);
+    -color-success-subtle: #e5f6ee;
+    -color-warning-fg: #955800;
+    -color-warning-emphasis: #d58a12;
+    -color-warning-muted: rgba(213, 138, 18, 0.30);
+    -color-warning-subtle: #fff3dc;
+    -color-danger-fg: #c43350;
+    -color-danger-emphasis: #e04b66;
+    -color-danger-muted: rgba(224, 75, 102, 0.30);
+    -color-danger-subtle: #fdebef;
+
+    -cc-page-bg: linear-gradient(to bottom right, #f7f5ff 0%, #f3f0fd 50%, #fbf2f7 100%);
+    -cc-glass: rgba(255, 255, 255, 0.72);
+    -cc-glass-border: rgba(255, 255, 255, 0.9);
+    -cc-hero-bg: linear-gradient(to right, #ece6ff 0%, #f2ecff 55%, #fce8f2 100%);
+    -cc-nav-selected: #ffffff;
+    -cc-tint-violet-bg: #eeeafe;
+    -cc-tint-violet-fg: #5845d1;
+    -cc-tint-pink-bg: #fde8f1;
+    -cc-tint-pink-fg: #b8336f;
+    -cc-tint-blue-bg: #e4f0ff;
+    -cc-tint-blue-fg: #2c66c4;
+    -cc-tint-mint-bg: #e2f6ef;
+    -cc-tint-mint-fg: #17805a;
+
+    -cc-neon: #5b3df0;                          /* neon letters (components/SignalType) */
+    -cc-silk-a: #4b3bc4;                        /* silk headline gradient (components/MeshLettering) */
+    -cc-silk-b: #9c4fd6;
+    -cc-silk-c: #d0569a;
+}
+
+/* ================================================================ tokens: dark */
+
+.theme-dark {   /* black, with light text and violet accents */
+    -color-fg-default: #f4f3fa;
+    -color-fg-muted: #a9a8b8;
+    -color-fg-subtle: #858496;
+    -color-fg-emphasis: #ffffff;
+    -color-bg-default: #111114;
+    -color-bg-overlay: #1a1a1f;
+    -color-bg-subtle: #18181d;
+    -color-bg-inset: #0a0a0c;
+    -color-border-default: #2a2a31;
+    -color-border-muted: #222228;
+    -color-border-subtle: #1c1c22;
+    -color-shadow-default: #000000;
+    -color-neutral-emphasis-plus: #f4f3fa;
+    -color-neutral-emphasis: #858496;
+    -color-neutral-muted: rgba(150, 150, 170, 0.20);
+    -color-neutral-subtle: rgba(150, 150, 170, 0.09);
+
+    -color-base-0: #f4f3fa;
+    -color-base-1: #d0d0da;
+    -color-base-2: #b2b2bf;
+    -color-base-3: #8e8e9c;
+    -color-base-4: #6c6c7a;
+    -color-base-5: #4a4a55;
+    -color-base-6: #2c2c34;
+    -color-base-7: #1f1f25;
+    -color-base-8: #111114;
+    -color-base-9: #050506;
+
+    -color-accent-0: #ebe7ff;
+    -color-accent-1: #d4ccff;
+    -color-accent-2: #bdb1ff;
+    -color-accent-3: #a99bff;
+    -color-accent-4: #9483f7;
+    -color-accent-5: #7c6bf2;
+    -color-accent-6: #6654dc;
+    -color-accent-7: #5142b5;
+    -color-accent-8: #3b3087;
+    -color-accent-9: #261f5a;
+    -color-accent-fg: #b0a3ff;
+    -color-accent-emphasis: #7c6bf2;
+    -color-accent-muted: rgba(124, 107, 242, 0.40);
+    -color-accent-subtle: rgba(124, 107, 242, 0.17);
+
+    -color-success-fg: #56d3a4;
+    -color-success-emphasis: #1f9967;
+    -color-success-muted: rgba(86, 211, 164, 0.35);
+    -color-success-subtle: rgba(86, 211, 164, 0.13);
+    -color-warning-fg: #f2b65a;
+    -color-warning-emphasis: #b97d16;
+    -color-warning-muted: rgba(242, 182, 90, 0.35);
+    -color-warning-subtle: rgba(242, 182, 90, 0.13);
+    -color-danger-fg: #ff8099;
+    -color-danger-emphasis: #d4405c;
+    -color-danger-muted: rgba(255, 128, 153, 0.35);
+    -color-danger-subtle: rgba(255, 128, 153, 0.13);
+
+    -cc-page-bg: linear-gradient(to bottom right, #050506 0%, #070609 55%, #0b070b 100%);
+    -cc-glass: rgba(12, 12, 15, 0.78);
+    -cc-glass-border: rgba(255, 255, 255, 0.06);
+    -cc-hero-bg: linear-gradient(to right, #0d0c14 0%, #110d1a 55%, #170b15 100%);
+    -cc-nav-selected: rgba(124, 107, 242, 0.18);
+    -cc-tint-violet-bg: rgba(124, 107, 242, 0.20);
+    -cc-tint-violet-fg: #b8adff;
+    -cc-tint-pink-bg: rgba(236, 110, 170, 0.17);
+    -cc-tint-pink-fg: #f6a0c8;
+    -cc-tint-blue-bg: rgba(90, 150, 240, 0.17);
+    -cc-tint-blue-fg: #93bcff;
+    -cc-tint-mint-bg: rgba(86, 211, 164, 0.15);
+    -cc-tint-mint-fg: #66dbad;
+
+    -cc-neon: #f3efff;                          /* dark: light letters, the glow carries the color */
+    -cc-silk-a: #d9d2ff;                        /* dark: light silk on black */
+    -cc-silk-b: #ffffff;
+    -cc-silk-c: #ffc6df;
+}
+
+/* ================================================================ type: bold text uses Plus Jakarta Sans */
+
+/* Bundled font (ui/fonts, OFL; loaded by ui/Fonts). JavaFX CSS takes one family per rule. */
+.brand-name, .nav-section, .card-title, .status-pill .label,
+.hero-eyebrow, .hero-title, .stat-badge, .glance-name, .glance-num, .tl-title,
+.title-1, .title-2, .title-3, .title-4, .text-bold, .field-label-strong {
+    -fx-font-family: "Plus Jakarta Sans";
+    -fx-font-weight: bold;
+}
+
+/* The largest numbers and titles: ExtraBold (registered as its own family, regular weight). */
+.page-title, .stat-value, .detail-title {
+    -fx-font-family: "Plus Jakarta Sans ExtraBold";
+    -fx-font-weight: normal;
+}
+
+/* ================================================================ headline effects */
+
+.neon-letter {
+    -fx-fill: -cc-neon;
+    -fx-font-family: "Plus Jakarta Sans ExtraBold";
+    -fx-font-size: 16px;
+}
+.theme-light .neon { -fx-effect: dropshadow(gaussian, rgba(108, 76, 245, 0.55), 10, 0.2, 0, 0); }
+.theme-dark .neon { -fx-effect: dropshadow(gaussian, rgba(178, 150, 255, 0.95), 12, 0.35, 0, 0); }
+
+.silk-a { -fx-background-color: -cc-silk-a; }
+.silk-b { -fx-background-color: -cc-silk-b; }
+.silk-c { -fx-background-color: -cc-silk-c; }
+.mesh-lettering { -fx-cursor: hand; }
+
+/* ================================================================ base */
+
+.root {
+    -fx-font-size: 14px;
+    -cc-icon: -color-fg-muted;                 /* Lucide icon stroke; contexts below override it */
+}
+
+/* Lucide icons (components/LucideIcon): the stroke follows the looked-up color -cc-icon, like
+   stroke="currentColor" on the web. In buttons it follows the button's own text color. */
+.lucide-path { -fx-stroke: -cc-icon; }
+.button, .toggle-button, .menu-button, .split-menu-button { -cc-icon: -color-button-fg; }
+
+/* Softer, rounder controls everywhere (shape scale: controls 10). */
+.button, .toggle-button, .menu-button, .split-menu-button, .combo-box, .text-field, .spinner,
+.custom-text-field, .text-area, .date-picker, .choice-box {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+.button:hover, .toggle-button:hover { -fx-cursor: hand; }
+
+/* ================================================================ app frame */
+
+.app-root { -fx-background-color: -cc-page-bg; }
+
+/* Glass sidebar over the page gradient. */
+.sidebar {
+    -fx-background-color: -cc-glass;
+    -fx-border-color: -cc-glass-border;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 18 12 16 12;
+    -fx-pref-width: 252;
+    -fx-min-width: 252;
+    -fx-max-width: 252;
+}
+
+.sidebar.compact {
+    -fx-padding: 18 10 16 10;
+    -fx-pref-width: 72;
+    -fx-min-width: 72;
+    -fx-max-width: 72;
+}
+
+.brand { -fx-padding: 2 6 14 6; }
+.sidebar.compact .brand { -fx-padding: 2 0 14 0; -fx-alignment: center; }
+
+.brand-logo {
+    -fx-background-color: linear-gradient(to bottom right, -color-accent-4, -color-accent-6);
+    -fx-background-radius: 12;
+    -fx-min-width: 38;
+    -fx-min-height: 38;
+    -fx-max-width: 38;
+    -fx-max-height: 38;
+    -fx-effect: dropshadow(gaussian, rgba(108, 92, 231, 0.35), 12, 0, 0, 3);
+}
+
+.brand-logo .lucide { -cc-icon: #ffffff; }
+
+.brand-name {
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-text-fill: -color-fg-default;
+}
+
+.brand-tag {
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-fg-muted;
+}
+
+.nav-section {
+    -fx-text-fill: -color-fg-subtle;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 16 10 6 10;
+}
+
+.nav-item {
+    -fx-background-color: transparent;
+    -fx-background-radius: 12;
+    -fx-border-width: 0;
+    -fx-padding: 9 12 9 12;
+    -fx-cursor: hand;
+    -fx-alignment: center-left;
+}
+
+.sidebar.compact .nav-item { -fx-padding: 10 0 10 0; -fx-alignment: center; }
+
+.nav-item:hover { -fx-background-color: -color-neutral-muted; }
+
+.nav-item:selected,
+.nav-item:selected:hover {
+    -fx-background-color: -cc-nav-selected;
+}
+.theme-light .nav-item:selected {
+    -fx-effect: dropshadow(gaussian, rgba(88, 69, 209, 0.12), 14, 0, 0, 3);
+}
+
+.nav-item:focused { -fx-background-insets: 0; }
+
+.nav-icon { -cc-icon: -color-fg-muted; }
+.nav-label { -fx-text-fill: -color-fg-default; }
+.nav-key { -fx-text-fill: -color-fg-subtle; -fx-font-size: 11px; }
+.nav-item:selected .nav-icon { -cc-icon: -color-accent-fg; }
+.nav-item:selected .nav-label { -fx-text-fill: -color-accent-fg; -fx-font-weight: bold; }
+
+.sidebar:disabled { -fx-opacity: 0.55; }
+
+/* Glass top bar: no hard line, the page gradient shows through. */
+.top-bar {
+    -fx-padding: 14 24 10 24;
+    -fx-background-color: transparent;
+}
+
+.page-title {
+    -fx-font-size: 22px;
+    -fx-text-fill: -color-fg-default;
+}
+
+.page-subtitle { -fx-text-fill: -color-fg-muted; }
+
+.folder-chip { -fx-text-fill: -color-fg-muted; }
+
+.page-area {
+    -fx-background-color: transparent;
+    -fx-padding: 8 24 0 24;
+}
+
+.page-scroll,
+.page-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+/* Room for card shadows at the edges of scrolling pages. */
+.page-scroll > .viewport > * { -fx-padding: 4 6 24 4; }
+
+.card-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-fg-default;
+}
+
+.top-status {
+    -fx-padding: 3 5 3 3;
+    -fx-background-color: -cc-glass;
+    -fx-background-radius: 999;
+    -fx-border-color: -color-border-muted;
+    -fx-border-radius: 999;
+}
+
+.top-status .folder-chip {
+    -fx-background-radius: 999;
+    -fx-padding: 4 10 4 10;
+}
+
+.top-deploy { -fx-padding: 8 16 8 14; }
+
+/* ================================================================ status bar */
+
+.status-bar {
+    -fx-padding: 6 20 6 20;
+    -fx-background-color: -cc-glass;
+    -fx-border-color: -color-border-muted;
+    -fx-border-width: 1 0 0 0;
+}
+
+.status-bar .label {
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-fg-muted;
+}
+
+.status-bar .lucide { -cc-icon: -color-fg-subtle; }
+
+/* ================================================================ cards */
+
+.panel {
+    -fx-background-color: -color-bg-default;
+    -fx-background-radius: 16;
+    -fx-border-color: -color-border-subtle;
+    -fx-border-radius: 16;
+    -fx-padding: 18 20 20 20;
+}
+/* Cards that hold a table or tabs: less padding, so the columns keep their room. */
+.panel.compact-card { -fx-padding: 12 12 12 12; }
+.theme-light .panel { -fx-effect: dropshadow(gaussian, rgba(76, 61, 180, 0.08), 22, 0, 0, 6); }
+.theme-dark .panel { -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 18, 0, 0, 6); }
+
+/* ================================================================ status pill (soft, no border) */
+
+.status-pill {
+    -fx-padding: 4 10 4 9;
+    -fx-background-radius: 999;
+}
+
+.status-pill .label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.pill-good { -fx-background-color: -color-success-subtle; }
+.pill-good .pill-dot { -fx-fill: -color-success-emphasis; }
+.pill-good .label { -fx-text-fill: -color-success-fg; }
+
+.pill-busy { -fx-background-color: -color-accent-subtle; }
+.pill-busy .pill-dot { -fx-fill: -color-accent-emphasis; }
+.pill-busy .label { -fx-text-fill: -color-accent-fg; }
+
+.pill-idle { -fx-background-color: -color-neutral-muted; }
+.pill-idle .pill-dot { -fx-fill: -color-fg-subtle; }
+.pill-idle .label { -fx-text-fill: -color-fg-muted; }
+
+.pill-warn { -fx-background-color: -color-warning-subtle; }
+.pill-warn .pill-dot { -fx-fill: -color-warning-emphasis; }
+.pill-warn .label { -fx-text-fill: -color-warning-fg; }
+
+.pill-bad { -fx-background-color: -color-danger-subtle; }
+.pill-bad .pill-dot { -fx-fill: -color-danger-emphasis; }
+.pill-bad .label { -fx-text-fill: -color-danger-fg; }
+
+/* ================================================================ empty states and problems */
+
+.empty-state-badge {
+    -fx-background-color: -cc-tint-violet-bg;
+    -fx-background-radius: 24;
+    -fx-min-width: 80;
+    -fx-min-height: 80;
+    -fx-max-width: 80;
+    -fx-max-height: 80;
+}
+
+.empty-state-icon { -cc-icon: -cc-tint-violet-fg; }
+
+.chip {
+    -fx-padding: 4 10 4 10;
+    -fx-background-color: -color-bg-default;
+    -fx-background-radius: 999;
+    -fx-border-color: -color-border-default;
+    -fx-border-radius: 999;
+    -fx-text-fill: -color-fg-muted;
+    -fx-font-size: 12px;
+}
+
+.problem-badge {
+    -fx-background-color: -color-danger-subtle;
+    -fx-background-radius: 24;
+    -fx-min-width: 80;
+    -fx-min-height: 80;
+    -fx-max-width: 80;
+    -fx-max-height: 80;
+}
+
+.problem-icon { -cc-icon: -color-danger-fg; }
+
+.icon-warning { -cc-icon: -color-warning-fg; }
+.icon-muted { -cc-icon: -color-fg-muted; }
+.icon-success { -cc-icon: -color-success-fg; }
+.mono { -fx-font-family: "Consolas"; -fx-font-size: 13px; }
+
+/* ================================================================ dashboard hero + dotted waves */
+
+.hero {
+    -fx-background-color: -cc-hero-bg;
+    -fx-background-radius: 20;
+    -fx-border-color: -cc-glass-border;
+    -fx-border-radius: 20;
+}
+.theme-light .hero { -fx-effect: dropshadow(gaussian, rgba(108, 92, 231, 0.14), 26, 0, 0, 8); }
+
+.hero-content { -fx-padding: 26 30 26 30; }
+
+.hero-eyebrow {
+    -fx-text-fill: -color-accent-fg;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.hero-title {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-fg-default;
+}
+
+.hero-text {
+    -fx-text-fill: -color-fg-muted;
+    -fx-font-size: 14px;
+}
+
+.waves-accent { -fx-background-color: -color-accent-4; }
+.waves-base { -fx-background-color: -color-accent-2; }
+
+/* ================================================================ stat tiles and sparklines */
+
+.stat-tile { -fx-padding: 16 18 14 18; }
+
+.stat-icon-box {
+    -fx-background-color: -cc-tint-violet-bg;
+    -fx-background-radius: 999;
+    -fx-min-width: 34;
+    -fx-min-height: 34;
+    -fx-max-width: 34;
+    -fx-max-height: 34;
+}
+
+.stat-icon { -cc-icon: -cc-tint-violet-fg; }
+.tint-pink .stat-icon-box { -fx-background-color: -cc-tint-pink-bg; }
+.tint-pink .stat-icon { -cc-icon: -cc-tint-pink-fg; }
+.tint-blue .stat-icon-box { -fx-background-color: -cc-tint-blue-bg; }
+.tint-blue .stat-icon { -cc-icon: -cc-tint-blue-fg; }
+.tint-mint .stat-icon-box { -fx-background-color: -cc-tint-mint-bg; }
+.tint-mint .stat-icon { -cc-icon: -cc-tint-mint-fg; }
+
+.stat-title { -fx-text-fill: -color-fg-muted; -fx-font-size: 13px; }
+.stat-value { -fx-font-size: 30px; -fx-text-fill: -color-fg-default; }
+.stat-caption { -fx-text-fill: -color-fg-muted; -fx-font-size: 12px; }
+
+.stat-badge {
+    -fx-padding: 2 8 2 8;
+    -fx-background-radius: 999;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+.badge-good { -fx-background-color: -color-success-subtle; -fx-text-fill: -color-success-fg; }
+.badge-bad { -fx-background-color: -color-danger-subtle; -fx-text-fill: -color-danger-fg; }
+.badge-neutral { -fx-background-color: -color-neutral-muted; -fx-text-fill: -color-fg-muted; }
+
+.sparkline-line {
+    -fx-stroke: -color-accent-emphasis;
+    -fx-stroke-width: 2;
+    -fx-fill: transparent;
+    -fx-stroke-line-join: round;
+}
+.sparkline-area { -fx-fill: -color-accent-subtle; -fx-stroke: transparent; }
+.sparkline-tip { -fx-padding: 4 8 4 8; -fx-font-size: 11px; -fx-background-radius: 8; -fx-border-radius: 8; }
+
+/* ================================================================ instances chart */
+
+.chart-up-area { -fx-fill: -color-accent-subtle; -fx-stroke: transparent; }
+.chart-up-line { -fx-stroke: -color-accent-emphasis; -fx-stroke-width: 2; -fx-fill: transparent; }
+.chart-desired-line {
+    -fx-stroke: -color-fg-subtle;
+    -fx-stroke-width: 1.5;
+    -fx-stroke-dash-array: 6 5;
+    -fx-fill: transparent;
+}
+.chart-grid { -fx-stroke: -color-border-muted; -fx-stroke-width: 1; }
+.chart-baseline { -fx-stroke: -color-border-default; -fx-stroke-width: 1; }
+.chart-tick { -fx-text-fill: -color-fg-subtle; -fx-font-size: 11px; }
+.chart-cross { -fx-stroke: -color-fg-subtle; -fx-stroke-width: 1; -fx-stroke-dash-array: 3 3; }
+.chart-dot { -fx-fill: -color-accent-emphasis; -fx-stroke: -color-bg-default; -fx-stroke-width: 2; }
+.chart-tip {
+    -fx-background-color: -color-bg-overlay;
+    -fx-background-radius: 10;
+    -fx-border-color: -color-border-default;
+    -fx-border-radius: 10;
+    -fx-padding: 8 12 8 12;
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-fg-default;
+    -fx-effect: dropshadow(gaussian, rgba(40, 30, 110, 0.16), 14, 0, 0, 4);
+}
+.legend-label { -fx-text-fill: -color-fg-muted; -fx-font-size: 12px; -fx-graphic-text-gap: 6; }
+.legend-up {
+    -fx-background-color: -color-accent-emphasis;
+    -fx-min-width: 14; -fx-min-height: 3; -fx-max-width: 14; -fx-max-height: 3;
+    -fx-background-radius: 2;
+}
+.legend-desired {
+    -fx-border-color: -color-fg-subtle;
+    -fx-border-width: 2 0 0 0;
+    -fx-border-style: segments(4, 3);
+    -fx-min-width: 14; -fx-min-height: 2; -fx-max-width: 14; -fx-max-height: 2;
+}
+
+/* ================================================================ workloads at a glance, attention */
+
+.glance-row {
+    -fx-padding: 10 14 10 14;
+    -fx-background-color: -color-bg-subtle;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+}
+.glance-row:hover { -fx-background-color: -color-accent-subtle; }
+.glance-name { -fx-font-weight: bold; -fx-text-fill: -color-fg-default; }
+.glance-num { -fx-font-weight: bold; -fx-text-fill: -color-fg-default; -fx-min-width: 40; -fx-alignment: center-right; }
+
+/* Running / desired bar in a glance row (like the reference's progress bars). */
+.glance-bar { -fx-pref-width: 110; -fx-min-width: 60; -fx-pref-height: 6; -fx-max-height: 6; }
+.glance-bar > .track {
+    -fx-background-color: -color-border-muted;
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+}
+.glance-bar > .bar {
+    -fx-background-color: linear-gradient(to right, -color-accent-3, -color-accent-5);
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+    -fx-padding: 3;
+}
+.glance-bar.bar-bad > .bar { -fx-background-color: -color-danger-emphasis; }
+.glance-bar.bar-full > .bar { -fx-background-color: linear-gradient(to right, -color-success-emphasis, -color-success-fg); }
+
+.attention-item {
+    -fx-padding: 12 14 12 14;
+    -fx-background-color: -color-danger-subtle;
+    -fx-background-radius: 12;
+}
+
+.all-clear {
+    -fx-padding: 12 14 12 14;
+    -fx-background-color: -color-success-subtle;
+    -fx-background-radius: 12;
+}
+
+/* ================================================================ event timeline */
+
+.event-timeline,
+.event-timeline > .virtual-flow > .clipped-container > .sheet > .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+}
+.event-timeline { -fx-padding: 0; }
+.tl-cell { -fx-padding: 0 4 0 0; }
+.tl-row { -fx-padding: 0 0 10 0; }
+.tl-badge {
+    -fx-min-width: 28; -fx-min-height: 28; -fx-max-width: 28; -fx-max-height: 28;
+    -fx-background-radius: 999;
+}
+.tl-rail { -fx-background-color: -color-border-muted; -fx-min-width: 2; -fx-max-width: 2; -fx-min-height: 6; }
+.tl-good { -fx-background-color: -color-success-subtle; }
+.tl-good .lucide { -cc-icon: -color-success-fg; }
+.tl-bad { -fx-background-color: -color-danger-subtle; }
+.tl-bad .lucide { -cc-icon: -color-danger-fg; }
+.tl-busy { -fx-background-color: -color-accent-subtle; }
+.tl-busy .lucide { -cc-icon: -color-accent-fg; }
+.tl-warn { -fx-background-color: -color-warning-subtle; }
+.tl-warn .lucide { -cc-icon: -color-warning-fg; }
+.tl-info { -fx-background-color: -color-neutral-muted; }
+.tl-info .lucide { -cc-icon: -color-fg-muted; }
+.tl-title { -fx-font-weight: bold; -fx-text-fill: -color-fg-default; -fx-font-size: 13px; }
+.tl-detail { -fx-text-fill: -color-fg-muted; -fx-font-size: 12px; }
+.tl-time { -fx-text-fill: -color-fg-subtle; -fx-font-size: 11px; }
+
+/* ================================================================ workloads page, tables, tabs, forms */
+
+.workloads-split,
+.workloads-split > .split-pane-divider {
+    -fx-background-color: transparent;
+    -fx-padding: 0 3 0 3;
+}
+.detail-title { -fx-font-size: 20px; -fx-text-fill: -color-fg-default; }
+.field-label { -fx-text-fill: -color-fg-muted; -fx-font-size: 13px; }
+.field-error { -fx-text-fill: -color-danger-fg; -fx-font-size: 12px; }
+.log-view .content { -fx-background-color: -color-bg-inset; -fx-background-radius: 10; }
+.detail-tabs > .tab-content-area { -fx-padding: 10 0 0 0; }
+.detail-tabs > .tab-header-area > .tab-header-background { -fx-background-color: transparent; }
+
+/* Tables sit inside cards: no outer frame, soft header, lavender hover. */
+.panel .table-view {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-insets: 0;
+}
+.panel .table-view > .column-header-background,
+.panel .table-view > .column-header-background > .filler {
+    -fx-background-color: -color-bg-subtle;
+}
+.panel .table-view .column-header {
+    -fx-background-color: transparent;
+}
+.panel .table-view .column-header .label {
+    -fx-text-fill: -color-fg-muted;
+    -fx-font-size: 12px;
+}
+.panel .table-row-cell:hover { -fx-background-color: -color-bg-subtle; }
+.panel .table-row-cell:empty,
+.panel .table-row-cell:empty:hover { -fx-background-color: transparent; }   /* no stripes below the last row */
+
+/* Inside a card the tab bar needs no own background either. */
+.panel .tab-pane > .tab-header-area { -fx-padding: 0 0 0 0; }
+
+/* ================================================================ toasts and dialogs */
+
+.notification {
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+}
+.dialog-pane { -fx-background-color: -color-bg-default; }
+.dialog-pane > .button-bar > .container { -fx-padding: 4 0 0 0; }
+/* The deploy form touched the window edges in the installed app (hand test). */
+.deploy-dialog { -fx-padding: 12 20 16 20; }
+
+/* ================================================================ incidents (step 3) */
+
+.metric {
+    -fx-padding: 10 12 10 12;
+    -fx-background-color: -color-bg-subtle;
+    -fx-background-radius: 12;
+}
+.metric-value {
+    -fx-font-family: "Plus Jakarta Sans ExtraBold";
+    -fx-font-size: 20px;
+    -fx-text-fill: -color-fg-default;
+}
+.metric-label { -fx-text-fill: -color-fg-muted; -fx-font-size: 12px; }
+
+.strip-base { -fx-stroke: -color-border-default; -fx-stroke-width: 2; -fx-stroke-line-cap: round; }
+.strip-marker { -fx-stroke: -color-bg-default; -fx-stroke-width: 2; }   /* ring keeps close markers apart */
+.strip-failure { -fx-fill: -color-danger-emphasis; }
+.strip-gaveup { -fx-fill: -color-danger-fg; }
+.strip-restart { -fx-fill: -color-accent-emphasis; }
+.strip-recovered { -fx-fill: -color-success-emphasis; }
+
+.table-row-cell .mono-column { -fx-font-family: "Consolas"; }   /* cells only, not the header */
+.replay-table { -fx-background-color: transparent; }
+
+/* ================================================================ policy comparison (step 3) */
+
+.hbar-row { -fx-padding: 2 0 2 0; }
+.hbar-name { -fx-text-fill: -color-fg-default; -fx-font-size: 12px; }
+.hbar-tag {
+    -fx-padding: 1 7 1 7;
+    -fx-background-color: -color-neutral-muted;
+    -fx-background-radius: 999;
+    -fx-text-fill: -color-fg-muted;
+    -fx-font-size: 10px;
+}
+.hbar-track { -fx-min-height: 12; -fx-pref-height: 12; -fx-max-height: 12; }
+.hbar-fill { -fx-min-height: 12; -fx-max-height: 12; -fx-background-radius: 0 4 4 0; }
+.hbar-best { -fx-background-color: -color-accent-emphasis; }
+.hbar-other { -fx-background-color: -color-accent-2; }
+.theme-dark .hbar-other { -fx-background-color: -color-accent-8; }
+.hbar-value { -fx-text-fill: -color-fg-muted; -fx-font-size: 12px; }
+.hbar-value-best {
+    -fx-text-fill: -color-fg-default;
+    -fx-font-size: 12px;
+    -fx-font-family: "Plus Jakarta Sans";
+    -fx-font-weight: bold;
+}
+
+.decision-pending { -fx-border-color: -color-accent-muted; -fx-border-width: 1.5; }
+.decision-to {
+    -fx-font-size: 18px;
+    -fx-text-fill: -color-accent-fg;
+    -fx-font-weight: bold;
+}
+
+.why-warning { -fx-text-fill: -color-warning-fg; }
+.why-headline { -fx-font-size: 15px; }
+.detail-scroll,
+.detail-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.replay-row {
+    -fx-padding: 10 12 10 12;
+    -fx-background-color: -color-bg-subtle;
+    -fx-background-radius: 12;
+}
+.replay-strategy { -fx-text-fill: -color-fg-default; }
+.replay-kind {
+    -fx-padding: 2 8 2 8;
+    -fx-background-radius: 999;
+    -fx-font-size: 11px;
+    -fx-font-family: "Plus Jakarta Sans";
+    -fx-font-weight: bold;
+}
+.replay-recorded { -fx-background-color: -color-neutral-muted; -fx-text-fill: -color-fg-muted; }
+.replay-sim { -fx-background-color: -color-accent-subtle; -fx-text-fill: -color-accent-fg; }
+.replay-chip {
+    -fx-padding: 2 8 2 8;
+    -fx-background-color: -color-bg-default;
+    -fx-background-radius: 8;
+    -fx-text-fill: -color-fg-muted;
+    -fx-font-size: 12px;
+}
+
+/* ================================================================ nodes and chaos lab (step 4) */
+
+.meter-label { -fx-text-fill: -color-fg-muted; -fx-font-size: 12px; }
+.meter-value { -fx-text-fill: -color-fg-default; -fx-font-size: 12px; }
+.meter { -fx-pref-height: 8; -fx-max-height: 8; -fx-min-width: 60; }
+.meter > .track {
+    -fx-background-color: -color-border-muted;
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+}
+.meter > .bar {
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+    -fx-padding: 4;
+}
+.meter-ok > .bar { -fx-background-color: linear-gradient(to right, -color-accent-3, -color-accent-5); }
+.meter-warn > .bar { -fx-background-color: -color-warning-emphasis; }
+.meter-bad > .bar { -fx-background-color: -color-danger-emphasis; }
+
+.danger-zone { -fx-border-color: -color-danger-muted; -fx-border-width: 1.5; }
+.kind-schedulers { -fx-background-color: -color-success-subtle; -fx-text-fill: -color-success-fg; }
+.kind-bad { -fx-background-color: -color-danger-subtle; -fx-text-fill: -color-danger-fg; }

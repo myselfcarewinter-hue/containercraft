@@ -1,0 +1,16 @@
+# Phase 2 demo script. Run (Windows):
+#   Get-Content samples\phase2-demo.txt | java -jar target\containercraft-0.1.0-SNAPSHOT.jar shell --data cc-demo
+# On Linux/macOS replace 'python' with 'python3' and use: java -jar ... shell --data cc-demo < samples/phase2-demo.txt
+deploy ticker --instances 2 --env TICKER_NAME=demo -- python samples/ticker.py
+deploy flaky -- python samples/flaky.py
+list
+sleep 3500
+status flaky
+logs flaky --stderr
+logs ticker --instance ticker-2 --lines 3
+stop flaky
+scale ticker 3
+status ticker
+deploy ticker -- python samples/ticker.py
+status nope
+exit

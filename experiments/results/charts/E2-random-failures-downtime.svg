@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="254" viewBox="0 0 820 254" role="img" aria-label="Mean downtime - E2-random-failures">
+<title>Mean downtime - E2-random-failures</title>
+<desc>Mean downtime - E2-random-failures: always:delay=1s 4m28s (range 3m29s to 5m33s); backoff:initial=1s,max=30s,attempts=5 4m46s (range 3m44s to 6m3s); circuit-breaker:threshold=3,window=60s,cooldown=30s 5m26s (range 3m58s to 7m4s).</desc>
+<style>
+  svg { --surface:#ffffff; --text:#191919; --text2:#666666; --grid:#e5e5e5; --bar:#257de0; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface:#191919; --text:#efefef; --text2:#9c9c9c; --grid:#333333; --bar:#338ced; }
+  }
+  .bg { fill: var(--surface); }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; fill: var(--text); }
+  .title { font-size: 15px; font-weight: 600; }
+  .muted { fill: var(--text2); }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .bar { fill: var(--bar); }
+  .whisker { stroke: var(--text2); stroke-width: 1.5; }
+  .hit { fill: transparent; }
+  g:hover .bar { opacity: 0.85; }
+</style>
+<rect class="bg" width="820" height="254"/>
+<text class="title" x="16" y="28">Mean downtime - E2-random-failures</text>
+<line class="grid" x1="352.0" y1="56" x2="352.0" y2="184"/>
+<text class="muted" x="352.0" y="202" text-anchor="middle">0</text>
+<line class="grid" x1="445.0" y1="56" x2="445.0" y2="184"/>
+<text class="muted" x="445.0" y="202" text-anchor="middle">2</text>
+<line class="grid" x1="538.0" y1="56" x2="538.0" y2="184"/>
+<text class="muted" x="538.0" y="202" text-anchor="middle">4</text>
+<line class="grid" x1="631.0" y1="56" x2="631.0" y2="184"/>
+<text class="muted" x="631.0" y="202" text-anchor="middle">6</text>
+<line class="grid" x1="724.0" y1="56" x2="724.0" y2="184"/>
+<text class="muted" x="724.0" y="202" text-anchor="middle">8</text>
+<text class="muted" x="538.0" y="222" text-anchor="middle">downtime (minutes; fewer ready instances than desired)</text>
+<g><title>always:delay=1s: mean 4m28s (min 3m29s, max 5m33s)</title><rect class="hit" x="0" y="64.0" width="820" height="40"/><text x="342" y="84.0" text-anchor="end" dominant-baseline="middle">always:delay=1s</text><path class="bar" d="M352.0,74.0 H555.9 A4.0,4.0 0 0 1 559.9,78.0 V90.0 A4.0,4.0 0 0 1 555.9,94.0 H352.0 Z"/><line class="whisker" x1="514.7" y1="84.0" x2="610.5" y2="84.0"/><line class="whisker" x1="514.7" y1="78.0" x2="514.7" y2="90.0"/><line class="whisker" x1="610.5" y1="78.0" x2="610.5" y2="90.0"/><text x="618.5" y="84.0" dominant-baseline="middle">4m28s</text></g>
+<g><title>backoff:initial=1s,max=30s,attempts=5: mean 4m46s (min 3m44s, max 6m3s)</title><rect class="hit" x="0" y="104.0" width="820" height="40"/><text x="342" y="124.0" text-anchor="end" dominant-baseline="middle">backoff:initial=1s,max=30s,attempts=5</text><path class="bar" d="M352.0,114.0 H570.3 A4.0,4.0 0 0 1 574.3,118.0 V130.0 A4.0,4.0 0 0 1 570.3,134.0 H352.0 Z"/><line class="whisker" x1="526.3" y1="124.0" x2="633.8" y2="124.0"/><line class="whisker" x1="526.3" y1="118.0" x2="526.3" y2="130.0"/><line class="whisker" x1="633.8" y1="118.0" x2="633.8" y2="130.0"/><text x="641.8" y="124.0" dominant-baseline="middle">4m46s</text></g>
+<g><title>circuit-breaker:threshold=3,window=60s,cooldown=30s: mean 5m26s (min 3m58s, max 7m4s)</title><rect class="hit" x="0" y="144.0" width="820" height="40"/><text x="342" y="164.0" text-anchor="end" dominant-baseline="middle">circuit-breaker:threshold=3,window=60s,cooldown=30s</text><path class="bar" d="M352.0,154.0 H600.7 A4.0,4.0 0 0 1 604.7,158.0 V170.0 A4.0,4.0 0 0 1 600.7,174.0 H352.0 Z"/><line class="whisker" x1="537.2" y1="164.0" x2="681.0" y2="164.0"/><line class="whisker" x1="537.2" y1="158.0" x2="537.2" y2="170.0"/><line class="whisker" x1="681.0" y1="158.0" x2="681.0" y2="170.0"/><text x="689.0" y="164.0" dominant-baseline="middle">5m26s</text></g>
+<text class="muted" x="16" y="242">Simulated. Mean of 10 runs (seeds 2000-2009); whisker = min-max over the runs.</text>
+</svg>

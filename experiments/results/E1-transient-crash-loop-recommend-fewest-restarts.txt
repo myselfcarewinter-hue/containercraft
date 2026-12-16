@@ -1,0 +1,12 @@
+recommendation from report E1-transient-crash-loop (weights: recovery 0.00, efficiency 1.00, success 0.00)
+STRATEGY                                             DOWNTIME  WASTED  SUCCESS    N.REC  N.EFF  N.SUC   SCORE  
+backoff:initial=1s,max=30s,attempts=5                  28m44s     5.7      95%        -   1.00      -   1.000  ####################
+circuit-breaker:threshold=3,window=60s,cooldown=30s     4m17s     7.9     100%        -   0.04      -   0.043  #
+always:delay=1s                                         1m33s     8.0     100%        -   0.00      -   0.000  
+N.* = normalized 0..1 (1 = best of these strategies); '-' = not used in the score.
+
+Recommended: backoff:initial=1s,max=30s,attempts=5 (score 1.000 of 1).
+- Lowest mean wasted restarts: 5.7 (next best: circuit-breaker:threshold=3,window=60s,cooldown=30s with 7.9).
+Based on 10 run(s) per strategy of report E1-transient-crash-loop (simulated). This is a weighted score of measured metrics, not machine learning.
+
+Offline: nothing has been changed. To apply it, use the shell: 'recommend <workload>' then 'approve' (or 'set-strategy <workload> backoff:initial=1s,max=30s,attempts=5').

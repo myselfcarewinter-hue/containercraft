@@ -1,0 +1,23 @@
+[compare] no --scenario given: baseline run with background failures 'crash-loop:after=3s,until=5m' only
+[compare] 3 strategies x 10 run(s), simulation only (no operating-system process is touched)
+report E3-five-minute-fault  (chaos, created 2026-12-10T04:25:43Z)
+scenario: baseline (no chaos)
+  nodes: 4 (default mix of sizes)
+  scheduler: least-loaded
+  workloads: 2 x 2 instances
+  background failures: crash-loop:after=3s,until=5m
+  startup: 2s
+  duration: 20m (virtual)
+  first seed (simulation): 3000
+  first chaos seed: 3000
+runs per strategy: 10 (seeds 3000 .. 3009)
+
+STRATEGY                                             DOWNTIME         (MIN-MAX)    AVAIL FAILURES RESTARTS  WASTED  LOOPS     MTTR   MEDIAN  SUCCESS
+always:delay=1s                                          5m4s       (5m4s-5m4s)   87.33%    200.0    200.0   196.0    0.0    4m57s    4m57s     100%
+backoff:initial=1s,max=30s,attempts=5                  39m24s   (39m24s-39m24s)    1.50%     24.0     20.0    20.0    4.0        -        -       0%
+circuit-breaker:threshold=3,window=60s,cooldown=30s     9m52s     (9m52s-9m52s)   75.33%     44.0     44.0    40.0   36.0    5m24s    5m24s       0%
+Means over the runs; MTTR/MEDIAN over all recoveries of all runs; SUCCESS = recovered within
+5 min / decided episodes. '-' = not applicable (nothing recovered or decided). Simulated values.
+
+[report] written: C:\Users\mysel\Projects\containercraft\experiments\results\E3-five-minute-fault.json, C:\Users\mysel\Projects\containercraft\experiments\results\E3-five-minute-fault.csv, C:\Users\mysel\Projects\containercraft\experiments\results\E3-five-minute-fault-runs.csv
+[report] next: recommend --report C:\Users\mysel\Projects\containercraft\experiments\results\E3-five-minute-fault.json

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="254" viewBox="0 0 820 254" role="img" aria-label="Scheduling latency - S2-schedulers-12-requests">
+<title>Scheduling latency - S2-schedulers-12-requests</title>
+<desc>Scheduling latency - S2-schedulers-12-requests: round-robin 0.6 us (range 0.3 us to 2.1 us); least-loaded 1.9 us (range 0.7 us to 6.5 us); bin-packing 1.8 us (range 0.8 us to 3.8 us).</desc>
+<style>
+  svg { --surface:#ffffff; --text:#191919; --text2:#666666; --grid:#e5e5e5; --bar:#257de0; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface:#191919; --text:#efefef; --text2:#9c9c9c; --grid:#333333; --bar:#338ced; }
+  }
+  .bg { fill: var(--surface); }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; fill: var(--text); }
+  .title { font-size: 15px; font-weight: 600; }
+  .muted { fill: var(--text2); }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .bar { fill: var(--bar); }
+  .whisker { stroke: var(--text2); stroke-width: 1.5; }
+  .hit { fill: transparent; }
+  g:hover .bar { opacity: 0.85; }
+</style>
+<rect class="bg" width="820" height="254"/>
+<text class="title" x="16" y="28">Scheduling latency - S2-schedulers-12-requests</text>
+<line class="grid" x1="95.0" y1="56" x2="95.0" y2="184"/>
+<text class="muted" x="95.0" y="202" text-anchor="middle">0</text>
+<line class="grid" x1="252.3" y1="56" x2="252.3" y2="184"/>
+<text class="muted" x="252.3" y="202" text-anchor="middle">2</text>
+<line class="grid" x1="409.5" y1="56" x2="409.5" y2="184"/>
+<text class="muted" x="409.5" y="202" text-anchor="middle">4</text>
+<line class="grid" x1="566.8" y1="56" x2="566.8" y2="184"/>
+<text class="muted" x="566.8" y="202" text-anchor="middle">6</text>
+<line class="grid" x1="724.0" y1="56" x2="724.0" y2="184"/>
+<text class="muted" x="724.0" y="202" text-anchor="middle">8</text>
+<text class="muted" x="409.5" y="222" text-anchor="middle">microseconds per placement decision (measured on this machine)</text>
+<g><title>round-robin: mean 0.583 (min 0.292, max 2.067)</title><rect class="hit" x="0" y="64.0" width="820" height="40"/><text x="85" y="84.0" text-anchor="end" dominant-baseline="middle">round-robin</text><path class="bar" d="M95.0,74.0 H136.8 A4.0,4.0 0 0 1 140.8,78.0 V90.0 A4.0,4.0 0 0 1 136.8,94.0 H95.0 Z"/><line class="whisker" x1="117.9" y1="84.0" x2="257.5" y2="84.0"/><line class="whisker" x1="117.9" y1="78.0" x2="117.9" y2="90.0"/><line class="whisker" x1="257.5" y1="78.0" x2="257.5" y2="90.0"/><text x="265.5" y="84.0" dominant-baseline="middle">0.6 us</text></g>
+<g><title>least-loaded: mean 1.918 (min 0.675, max 6.517)</title><rect class="hit" x="0" y="104.0" width="820" height="40"/><text x="85" y="124.0" text-anchor="end" dominant-baseline="middle">least-loaded</text><path class="bar" d="M95.0,114.0 H241.8 A4.0,4.0 0 0 1 245.8,118.0 V130.0 A4.0,4.0 0 0 1 241.8,134.0 H95.0 Z"/><line class="whisker" x1="148.1" y1="124.0" x2="607.4" y2="124.0"/><line class="whisker" x1="148.1" y1="118.0" x2="148.1" y2="130.0"/><line class="whisker" x1="607.4" y1="118.0" x2="607.4" y2="130.0"/><text x="615.4" y="124.0" dominant-baseline="middle">1.9 us</text></g>
+<g><title>bin-packing: mean 1.762 (min 0.750, max 3.792)</title><rect class="hit" x="0" y="144.0" width="820" height="40"/><text x="85" y="164.0" text-anchor="end" dominant-baseline="middle">bin-packing</text><path class="bar" d="M95.0,154.0 H229.5 A4.0,4.0 0 0 1 233.5,158.0 V170.0 A4.0,4.0 0 0 1 229.5,174.0 H95.0 Z"/><line class="whisker" x1="154.0" y1="164.0" x2="393.1" y2="164.0"/><line class="whisker" x1="154.0" y1="158.0" x2="154.0" y2="170.0"/><line class="whisker" x1="393.1" y1="158.0" x2="393.1" y2="170.0"/><text x="401.1" y="164.0" dominant-baseline="middle">1.8 us</text></g>
+<text class="muted" x="16" y="242">Simulated estimates from resource requests (latency: measured). Mean of 10 seeds; whisker = min-max.</text>
+</svg>

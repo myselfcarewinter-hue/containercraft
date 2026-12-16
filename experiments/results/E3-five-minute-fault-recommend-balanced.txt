@@ -1,0 +1,14 @@
+recommendation from report E3-five-minute-fault (weights: recovery 0.40, efficiency 0.30, success 0.30)
+STRATEGY                                             DOWNTIME  WASTED  SUCCESS    N.REC  N.EFF  N.SUC   SCORE  
+always:delay=1s                                          5m4s   196.0     100%     1.00   0.00   1.00   0.700  ##############
+circuit-breaker:threshold=3,window=60s,cooldown=30s     9m52s    40.0       0%     0.86   0.89   0.00   0.610  ############
+backoff:initial=1s,max=30s,attempts=5                  39m24s    20.0       0%     0.00   1.00   0.00   0.300  ######
+N.* = normalized 0..1 (1 = best of these strategies); '-' = not used in the score.
+
+Recommended: always:delay=1s (score 0.700 of 1).
+- Lowest mean downtime: 5m4s (next best: circuit-breaker:threshold=3,window=60s,cooldown=30s with 9m52s).
+- Trade-off: its mean wasted restarts is 196.0; best is backoff:initial=1s,max=30s,attempts=5 with 20.0.
+- Highest recovery success rate: 100% (next best: circuit-breaker:threshold=3,window=60s,cooldown=30s with 0%).
+Based on 10 run(s) per strategy of report E3-five-minute-fault (simulated). This is a weighted score of measured metrics, not machine learning.
+
+Offline: nothing has been changed. To apply it, use the shell: 'recommend <workload>' then 'approve' (or 'set-strategy <workload> always:delay=1s').

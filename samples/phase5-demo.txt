@@ -1,0 +1,22 @@
+# Phase 5 demo script, real processes (about 15 seconds). Run (Windows):
+#   Get-Content samples\phase5-demo.txt | java -jar target\containercraft-0.1.0-SNAPSHOT.jar shell --data cc-demo5
+# On Linux/macOS replace 'python' with 'python3' and use: java -jar ... shell --data cc-demo5 < samples/phase5-demo.txt
+#
+# Two tickers; chaos-crash one instance. Without --confirm nothing happens; with it the process
+# (launched by ContainerCraft) is ended and its restart strategy brings it back.
+deploy web --instances 2 --strategy always:delay=2s -- python samples/ticker.py
+sleep 3000
+status web
+chaos-crash web-1
+chaos-crash web-1 --confirm
+sleep 500
+status web
+sleep 4000
+status web
+metrics web
+# A process that is not ours (or not running) cannot be targeted.
+chaos-crash nobody-1 --confirm
+stop web
+chaos-crash web-2 --confirm
+metrics
+exit

@@ -1,0 +1,31 @@
+report,strategy,seed,observed_ms,downtime_ms,availability,failures,restarts,wasted_restarts,crash_loop_entries,recoveries,recovered_in_window,unrecovered,success_rate,injected,recovery_times_ms
+E3-five-minute-fault,always:delay=1s,3000,2400000,304000,0.8733,200,200,196,0,4,4,0,1.0000,0,297000 297000 297000 297000
+E3-five-minute-fault,always:delay=1s,3001,2400000,304000,0.8733,200,200,196,0,4,4,0,1.0000,0,297000 297000 297000 297000
+E3-five-minute-fault,always:delay=1s,3002,2400000,304000,0.8733,200,200,196,0,4,4,0,1.0000,0,297000 297000 297000 297000
+E3-five-minute-fault,always:delay=1s,3003,2400000,304000,0.8733,200,200,196,0,4,4,0,1.0000,0,297000 297000 297000 297000
+E3-five-minute-fault,always:delay=1s,3004,2400000,304000,0.8733,200,200,196,0,4,4,0,1.0000,0,297000 297000 297000 297000
+E3-five-minute-fault,always:delay=1s,3005,2400000,304000,0.8733,200,200,196,0,4,4,0,1.0000,0,297000 297000 297000 297000
+E3-five-minute-fault,always:delay=1s,3006,2400000,304000,0.8733,200,200,196,0,4,4,0,1.0000,0,297000 297000 297000 297000
+E3-five-minute-fault,always:delay=1s,3007,2400000,304000,0.8733,200,200,196,0,4,4,0,1.0000,0,297000 297000 297000 297000
+E3-five-minute-fault,always:delay=1s,3008,2400000,304000,0.8733,200,200,196,0,4,4,0,1.0000,0,297000 297000 297000 297000
+E3-five-minute-fault,always:delay=1s,3009,2400000,304000,0.8733,200,200,196,0,4,4,0,1.0000,0,297000 297000 297000 297000
+E3-five-minute-fault,"backoff:initial=1s,max=30s,attempts=5",3000,2400000,2364000,0.0150,24,20,20,4,0,0,4,0.0000,0,
+E3-five-minute-fault,"backoff:initial=1s,max=30s,attempts=5",3001,2400000,2364000,0.0150,24,20,20,4,0,0,4,0.0000,0,
+E3-five-minute-fault,"backoff:initial=1s,max=30s,attempts=5",3002,2400000,2364000,0.0150,24,20,20,4,0,0,4,0.0000,0,
+E3-five-minute-fault,"backoff:initial=1s,max=30s,attempts=5",3003,2400000,2364000,0.0150,24,20,20,4,0,0,4,0.0000,0,
+E3-five-minute-fault,"backoff:initial=1s,max=30s,attempts=5",3004,2400000,2364000,0.0150,24,20,20,4,0,0,4,0.0000,0,
+E3-five-minute-fault,"backoff:initial=1s,max=30s,attempts=5",3005,2400000,2364000,0.0150,24,20,20,4,0,0,4,0.0000,0,
+E3-five-minute-fault,"backoff:initial=1s,max=30s,attempts=5",3006,2400000,2364000,0.0150,24,20,20,4,0,0,4,0.0000,0,
+E3-five-minute-fault,"backoff:initial=1s,max=30s,attempts=5",3007,2400000,2364000,0.0150,24,20,20,4,0,0,4,0.0000,0,
+E3-five-minute-fault,"backoff:initial=1s,max=30s,attempts=5",3008,2400000,2364000,0.0150,24,20,20,4,0,0,4,0.0000,0,
+E3-five-minute-fault,"backoff:initial=1s,max=30s,attempts=5",3009,2400000,2364000,0.0150,24,20,20,4,0,0,4,0.0000,0,
+E3-five-minute-fault,"circuit-breaker:threshold=3,window=60s,cooldown=30s",3000,2400000,592000,0.7533,44,44,40,36,4,0,0,0.0000,0,324000 324000 324000 324000
+E3-five-minute-fault,"circuit-breaker:threshold=3,window=60s,cooldown=30s",3001,2400000,592000,0.7533,44,44,40,36,4,0,0,0.0000,0,324000 324000 324000 324000
+E3-five-minute-fault,"circuit-breaker:threshold=3,window=60s,cooldown=30s",3002,2400000,592000,0.7533,44,44,40,36,4,0,0,0.0000,0,324000 324000 324000 324000
+E3-five-minute-fault,"circuit-breaker:threshold=3,window=60s,cooldown=30s",3003,2400000,592000,0.7533,44,44,40,36,4,0,0,0.0000,0,324000 324000 324000 324000
+E3-five-minute-fault,"circuit-breaker:threshold=3,window=60s,cooldown=30s",3004,2400000,592000,0.7533,44,44,40,36,4,0,0,0.0000,0,324000 324000 324000 324000
+E3-five-minute-fault,"circuit-breaker:threshold=3,window=60s,cooldown=30s",3005,2400000,592000,0.7533,44,44,40,36,4,0,0,0.0000,0,324000 324000 324000 324000
+E3-five-minute-fault,"circuit-breaker:threshold=3,window=60s,cooldown=30s",3006,2400000,592000,0.7533,44,44,40,36,4,0,0,0.0000,0,324000 324000 324000 324000
+E3-five-minute-fault,"circuit-breaker:threshold=3,window=60s,cooldown=30s",3007,2400000,592000,0.7533,44,44,40,36,4,0,0,0.0000,0,324000 324000 324000 324000
+E3-five-minute-fault,"circuit-breaker:threshold=3,window=60s,cooldown=30s",3008,2400000,592000,0.7533,44,44,40,36,4,0,0,0.0000,0,324000 324000 324000 324000
+E3-five-minute-fault,"circuit-breaker:threshold=3,window=60s,cooldown=30s",3009,2400000,592000,0.7533,44,44,40,36,4,0,0,0.0000,0,324000 324000 324000 324000

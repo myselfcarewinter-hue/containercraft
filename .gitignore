@@ -1,0 +1,16 @@
+target/
+cc-data/
+samples/hello
+samples/hello.exe
+*.class
+.idea/
+*.iml
+.vscode/
+phase1-results.txt
+cc-demo/
+cc-demo3/
+cc-demo5/
+cc-demo6/
+cc-demo7/
+cc-gui-demo/
+dist/

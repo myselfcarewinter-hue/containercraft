@@ -1,0 +1,6 @@
+ContainerCraft experiments
+created: 2026-12-10T04:25:58Z
+java: java version "25.0.1" 2025-10-21 LTS
+jar: C:\Users\mysel\Projects\containercraft\target\containercraft-0.1.0-SNAPSHOT.jar
+runs per strategy/scheduler: 10
+strategies: always:delay=1s | backoff:initial=1s,max=30s,attempts=5 | circuit-breaker:threshold=3,window=60s,cooldown=30s

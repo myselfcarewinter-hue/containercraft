@@ -1,0 +1,4 @@
+report,kind,strategy,runs,mean_downtime_ms,min_downtime_ms,max_downtime_ms,mean_availability,mean_failures,mean_restarts,mean_wasted_restarts,mean_crash_loop_entries,mttr_ms,median_recovery_ms,recovery_success_rate,mean_injected
+E1-transient-crash-loop,chaos,always:delay=1s,10,93689,57000,117000,0.9827,29.6000,29.6000,8.0000,0.0000,5519,3000,1.0000,12.8000
+E1-transient-crash-loop,chaos,"backoff:initial=1s,max=30s,attempts=5",10,1724998,1698000,1741000,0.6806,24.2000,23.2000,5.7000,1.0000,3731,3000,0.9454,9.7000
+E1-transient-crash-loop,chaos,"circuit-breaker:threshold=3,window=60s,cooldown=30s",10,257812,242000,275000,0.9523,29.1000,29.1000,7.9000,6.1000,12950,3000,1.0000,12.8000

@@ -1,0 +1,4 @@
+report,kind,strategy,runs,mean_downtime_ms,min_downtime_ms,max_downtime_ms,mean_availability,mean_failures,mean_restarts,mean_wasted_restarts,mean_crash_loop_entries,mttr_ms,median_recovery_ms,recovery_success_rate,mean_injected
+E2-random-failures,chaos,always:delay=1s,10,268261,209931,333531,0.9503,88.7000,88.6000,16.4000,0.0000,6726,3000,1.0000,0.0000
+E2-random-failures,chaos,"backoff:initial=1s,max=30s,attempts=5",10,286896,224931,363586,0.9469,88.3000,88.2000,16.4000,0.0000,6983,3000,1.0000,0.0000
+E2-random-failures,chaos,"circuit-breaker:threshold=3,window=60s,cooldown=30s",10,326046,238931,424502,0.9396,88.3000,88.1000,16.4000,2.2000,7586,3000,1.0000,0.0000

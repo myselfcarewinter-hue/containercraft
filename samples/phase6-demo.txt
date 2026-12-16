@@ -1,0 +1,23 @@
+# Phase 6 demo script, real processes (about 45 seconds). Run (Windows):
+#   Get-Content samples\phase6-demo.txt | java -jar target\containercraft-0.1.0-SNAPSHOT.jar shell --data cc-demo6
+# On Linux/macOS replace 'python' with 'python3' and use: java -jar ... shell --data cc-demo6 < samples/phase6-demo.txt
+#
+# Every lifecycle change is appended to cc-demo6/events.jsonl. Incidents are computed from it.
+# 1) pay: flaky.py crashes (exit code 3) about 2 s after every start; backoff gives up -> CRASH_LOOP.
+deploy pay --strategy backoff:initial=1s,max=8s,attempts=3 -- python samples/flaky.py
+# 2) web: a stable ticker; one confirmed chaos crash; it recovers.
+deploy web --strategy always:delay=1s -- python samples/ticker.py
+sleep 3000
+chaos-crash web-1 --confirm
+sleep 15000
+status pay
+# web has to stay up for the 30 s stability window before its incident counts as resolved.
+sleep 20000
+incidents
+incident show INC-001
+events web --last 8
+# Replay pay's incident in the simulation: its strategy and two others, same failure conditions.
+incident replay INC-001 --compare always:delay=1s --compare circuit-breaker:threshold=3,window=60s,cooldown=30s
+stop pay
+incidents
+exit

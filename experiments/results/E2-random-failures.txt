@@ -1,0 +1,23 @@
+[compare] no --scenario given: baseline run with background failures 'random:mttf=2m' only
+[compare] 3 strategies x 10 run(s), simulation only (no operating-system process is touched)
+report E2-random-failures  (chaos, created 2026-12-10T04:25:38Z)
+scenario: baseline (no chaos)
+  nodes: 4 (default mix of sizes)
+  scheduler: least-loaded
+  workloads: 3 x 2 instances
+  background failures: random:mttf=2m
+  startup: 2s
+  duration: 30m (virtual)
+  first seed (simulation): 2000
+  first chaos seed: 2000
+runs per strategy: 10 (seeds 2000 .. 2009)
+
+STRATEGY                                             DOWNTIME         (MIN-MAX)    AVAIL FAILURES RESTARTS  WASTED  LOOPS     MTTR   MEDIAN  SUCCESS
+always:delay=1s                                         4m28s     (3m29s-5m33s)   95.03%     88.7     88.6    16.4    0.0     6.7s       3s     100%
+backoff:initial=1s,max=30s,attempts=5                   4m46s      (3m44s-6m3s)   94.69%     88.3     88.2    16.4    0.0     7.0s       3s     100%
+circuit-breaker:threshold=3,window=60s,cooldown=30s     5m26s      (3m58s-7m4s)   93.96%     88.3     88.1    16.4    2.2     7.6s       3s     100%
+Means over the runs; MTTR/MEDIAN over all recoveries of all runs; SUCCESS = recovered within
+5 min / decided episodes. '-' = not applicable (nothing recovered or decided). Simulated values.
+
+[report] written: C:\Users\mysel\Projects\containercraft\experiments\results\E2-random-failures.json, C:\Users\mysel\Projects\containercraft\experiments\results\E2-random-failures.csv, C:\Users\mysel\Projects\containercraft\experiments\results\E2-random-failures-runs.csv
+[report] next: recommend --report C:\Users\mysel\Projects\containercraft\experiments\results\E2-random-failures.json

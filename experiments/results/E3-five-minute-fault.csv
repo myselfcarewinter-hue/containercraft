@@ -1,0 +1,4 @@
+report,kind,strategy,runs,mean_downtime_ms,min_downtime_ms,max_downtime_ms,mean_availability,mean_failures,mean_restarts,mean_wasted_restarts,mean_crash_loop_entries,mttr_ms,median_recovery_ms,recovery_success_rate,mean_injected
+E3-five-minute-fault,chaos,always:delay=1s,10,304000,304000,304000,0.8733,200.0000,200.0000,196.0000,0.0000,297000,297000,1.0000,0.0000
+E3-five-minute-fault,chaos,"backoff:initial=1s,max=30s,attempts=5",10,2364000,2364000,2364000,0.0150,24.0000,20.0000,20.0000,4.0000,,,0.0000,0.0000
+E3-five-minute-fault,chaos,"circuit-breaker:threshold=3,window=60s,cooldown=30s",10,592000,592000,592000,0.7533,44.0000,44.0000,40.0000,36.0000,324000,324000,0.0000,0.0000

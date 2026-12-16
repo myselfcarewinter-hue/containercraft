@@ -1,0 +1,26 @@
+# Phase 3 demo script (about 45 seconds). Run (Windows):
+#   Get-Content samples\phase3-demo.txt | java -jar target\containercraft-0.1.0-SNAPSHOT.jar shell --data cc-demo3
+# On Linux/macOS replace 'python' with 'python3' and use: java -jar ... shell --data cc-demo3 < samples/phase3-demo.txt
+#
+# 1) Exponential backoff: flaky.py crashes after ~2 s. Delays 1 s, 2 s, then the strategy gives up.
+deploy flaky --strategy backoff:initial=1s,max=4s,attempts=2 -- python samples/flaky.py
+sleep 4000
+status flaky
+sleep 7000
+status flaky
+# 2) Change the policy and restart by hand; stop it while it waits in BACKOFF.
+set-strategy flaky always:delay=4s
+restart flaky
+sleep 3000
+status flaky
+stop flaky
+sleep 5000
+status flaky
+# 3) Circuit breaker (2 failures in 60 s open it for 5 s) and 4) a hung server caught by a TCP health check.
+deploy cb --strategy circuit-breaker:threshold=2,cooldown=5s,delay=500ms -- python samples/flaky.py
+deploy api --health tcp:8765 --strategy always:delay=1s -- python samples/hang_server.py 8765 3
+sleep 20000
+status cb
+status api
+reconcile
+exit

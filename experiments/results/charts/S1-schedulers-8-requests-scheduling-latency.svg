@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="254" viewBox="0 0 820 254" role="img" aria-label="Scheduling latency - S1-schedulers-8-requests">
+<title>Scheduling latency - S1-schedulers-8-requests</title>
+<desc>Scheduling latency - S1-schedulers-8-requests: round-robin 1.0 us (range 0.5 us to 2.5 us); least-loaded 2.8 us (range 1.6 us to 4.9 us); bin-packing 2.2 us (range 1.7 us to 3.2 us).</desc>
+<style>
+  svg { --surface:#ffffff; --text:#191919; --text2:#666666; --grid:#e5e5e5; --bar:#257de0; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface:#191919; --text:#efefef; --text2:#9c9c9c; --grid:#333333; --bar:#338ced; }
+  }
+  .bg { fill: var(--surface); }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; fill: var(--text); }
+  .title { font-size: 15px; font-weight: 600; }
+  .muted { fill: var(--text2); }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .bar { fill: var(--bar); }
+  .whisker { stroke: var(--text2); stroke-width: 1.5; }
+  .hit { fill: transparent; }
+  g:hover .bar { opacity: 0.85; }
+</style>
+<rect class="bg" width="820" height="254"/>
+<text class="title" x="16" y="28">Scheduling latency - S1-schedulers-8-requests</text>
+<line class="grid" x1="95.0" y1="56" x2="95.0" y2="184"/>
+<text class="muted" x="95.0" y="202" text-anchor="middle">0</text>
+<line class="grid" x1="220.8" y1="56" x2="220.8" y2="184"/>
+<text class="muted" x="220.8" y="202" text-anchor="middle">1</text>
+<line class="grid" x1="346.6" y1="56" x2="346.6" y2="184"/>
+<text class="muted" x="346.6" y="202" text-anchor="middle">2</text>
+<line class="grid" x1="472.4" y1="56" x2="472.4" y2="184"/>
+<text class="muted" x="472.4" y="202" text-anchor="middle">3</text>
+<line class="grid" x1="598.2" y1="56" x2="598.2" y2="184"/>
+<text class="muted" x="598.2" y="202" text-anchor="middle">4</text>
+<line class="grid" x1="724.0" y1="56" x2="724.0" y2="184"/>
+<text class="muted" x="724.0" y="202" text-anchor="middle">5</text>
+<text class="muted" x="409.5" y="222" text-anchor="middle">microseconds per placement decision (measured on this machine)</text>
+<g><title>round-robin: mean 0.980 (min 0.500, max 2.475)</title><rect class="hit" x="0" y="64.0" width="820" height="40"/><text x="85" y="84.0" text-anchor="end" dominant-baseline="middle">round-robin</text><path class="bar" d="M95.0,74.0 H214.3 A4.0,4.0 0 0 1 218.3,78.0 V90.0 A4.0,4.0 0 0 1 214.3,94.0 H95.0 Z"/><line class="whisker" x1="157.9" y1="84.0" x2="406.4" y2="84.0"/><line class="whisker" x1="157.9" y1="78.0" x2="157.9" y2="90.0"/><line class="whisker" x1="406.4" y1="78.0" x2="406.4" y2="90.0"/><text x="414.4" y="84.0" dominant-baseline="middle">1.0 us</text></g>
+<g><title>least-loaded: mean 2.829 (min 1.563, max 4.850)</title><rect class="hit" x="0" y="104.0" width="820" height="40"/><text x="85" y="124.0" text-anchor="end" dominant-baseline="middle">least-loaded</text><path class="bar" d="M95.0,114.0 H446.9 A4.0,4.0 0 0 1 450.9,118.0 V130.0 A4.0,4.0 0 0 1 446.9,134.0 H95.0 Z"/><line class="whisker" x1="291.6" y1="124.0" x2="705.1" y2="124.0"/><line class="whisker" x1="291.6" y1="118.0" x2="291.6" y2="130.0"/><line class="whisker" x1="705.1" y1="118.0" x2="705.1" y2="130.0"/><text x="713.1" y="124.0" dominant-baseline="middle">2.8 us</text></g>
+<g><title>bin-packing: mean 2.181 (min 1.675, max 3.238)</title><rect class="hit" x="0" y="144.0" width="820" height="40"/><text x="85" y="164.0" text-anchor="end" dominant-baseline="middle">bin-packing</text><path class="bar" d="M95.0,154.0 H365.4 A4.0,4.0 0 0 1 369.4,158.0 V170.0 A4.0,4.0 0 0 1 365.4,174.0 H95.0 Z"/><line class="whisker" x1="305.7" y1="164.0" x2="502.3" y2="164.0"/><line class="whisker" x1="305.7" y1="158.0" x2="305.7" y2="170.0"/><line class="whisker" x1="502.3" y1="158.0" x2="502.3" y2="170.0"/><text x="510.3" y="164.0" dominant-baseline="middle">2.2 us</text></g>
+<text class="muted" x="16" y="242">Simulated estimates from resource requests (latency: measured). Mean of 10 seeds; whisker = min-max.</text>
+</svg>

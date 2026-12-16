@@ -1,0 +1,10 @@
+[compare-schedulers] 4 nodes (cpu 12000m, mem 24576MB in total), 12 requests per run, seeds 4000..4009
+summary over 10 seed(s):
+SCHEDULER       SUCCESS  CPU-USE  MEM-USE  IMBALANCE         (MIN-MAX)   TIME/DEC
+round-robin       99.2%    68.6%    52.6%      0.179     (0.063-0.274)     0.58us
+least-loaded      99.2%    68.4%    52.8%      0.116     (0.063-0.193)     1.92us
+bin-packing      100.0%    76.1%    59.0%      0.350     (0.054-0.425)     1.76us
+Means over the seeds. CPU-USE/MEM-USE: average over the nodes of each node's own use (requested / its
+capacity); nodes differ in size, so packing small nodes raises it even when the same total is placed.
+CPU/memory use and imbalance are simulated estimates; TIME/DEC is measured.
+[report] written: C:\Users\mysel\Projects\containercraft\experiments\results\S2-schedulers-12-requests.json, C:\Users\mysel\Projects\containercraft\experiments\results\S2-schedulers-12-requests.csv
